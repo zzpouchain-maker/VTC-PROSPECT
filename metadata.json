@@ -1,0 +1,6 @@
+{
+  "name": "VTC-PROSPECT",
+  "description": "Application autonome de prospection commerciale B2B pour chauffeurs VTC : fichier prospects, suivi des relances, générateur de messages sans IA payante, statistiques et export CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,442 @@
+import { DriverProfile, Prospect } from '../types/prospect';
+
+function isoDaysAgo(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  return d.toISOString();
+}
+
+function dateOffset(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export const DEFAULT_DRIVER_PROFILE: DriverProfile = {
+  fullName: 'Karim Benali',
+  companyName: 'Benali Prestige Chauffeur',
+  phone: '06 48 12 34 56',
+  email: 'contact@benali-vtc.fr',
+  cityZone: 'Lyon & Région Auvergne-Rhône-Alpes',
+  vehicleLabel: 'Berline Mercedes Classe E hybride & Van 7 places sur demande',
+  keyAdvantage: 'Accueil pancarte nominatif, facturation mensuelle et disponibilité 7j/7',
+  siret: '894 210 543 00028',
+  website: '',
+  logoDataUrl: '',
+  qrCodeDataUrl: '',
+  qrCodeLabel: 'Scannez pour me contacter / réserver',
+  showHeaderBranding: true,
+};
+
+export function buildSeedProspects(): Prospect[] {
+  return [
+    {
+      id: 'p-hotel-cour-loges',
+      companyName: 'Hôtel Bellecour & Spa',
+      sector: 'hotels',
+      city: 'Lyon 2e',
+      address: '14 Rue Gasparin, 69002 Lyon',
+      contactName: 'Claire Moreau',
+      contactRole: 'Chef Concierge',
+      phone: '04 72 41 08 20',
+      email: 'conciergerie@hotel-bellecour-exemple.fr',
+      website: 'https://hotel-bellecour-exemple.fr',
+      preferredChannel: 'email',
+      status: 'relance',
+      priority: 'haute',
+      estimatedMonthlyRevenue: 950,
+      legalSource: 'Site officiel de l’établissement',
+      verifiedDate: dateOffset(-14),
+      gdprOptOut: false,
+      gdprNote: 'Contact professionnel public de la conciergerie (intérêt légitime B2B).',
+      notes: 'Établissement 4 étoiles avec forte clientèle affaires en semaine. Cherche un chauffeur de secours fiable pour les arrivées tardives à Saint-Exupéry.',
+      createdAt: isoDaysAgo(21),
+      updatedAt: isoDaysAgo(2),
+      history: [
+        {
+          id: 'h-1',
+          date: isoDaysAgo(21),
+          type: 'action',
+          channel: 'visite',
+          outcome: 'en_attente',
+          summary: 'Dépôt de carte et grille tarifaire aéroport à la réception',
+          details: 'Rencontré l’adjointe de réception, transmis les coordonnées de Mme Moreau.',
+        },
+        {
+          id: 'h-2',
+          date: isoDaysAgo(9),
+          type: 'action',
+          direction: 'sortant',
+          channel: 'email',
+          outcome: 'positif',
+          subject: 'Partenariat transferts aéroport & gare — Hôtel Bellecour & Spa',
+          summary: 'Envoi de la proposition de partenariat transferts',
+          fullBody: `Bonjour Mme Moreau,
+
+Je me permets de vous contacter afin de vous proposer mes services de chauffeur privé VTC en appui de votre équipe conciergerie pour l’Hôtel Bellecour & Spa.
+
+Installé sur la métropole de Lyon, j’assure les transferts vers et depuis l’aéroport Lyon-Saint-Exupéry et la gare Part-Dieu en berline Mercedes Classe E hybride (et van 7 places sur demande).
+
+Mes engagements pour vos clients :
+• Accueil pancarte nominatif avec suivi en temps réel des vols et trains
+• Disponibilité 7j/7 y compris pour les arrivées tardives ou départs matinaux
+• Tarifs forfaitaires transparents communiqués à l’avance et facturation mensuelle possible
+
+Seriez-vous disponible pour un rapide échange de 10 minutes cette semaine, ou souhaitez-vous recevoir ma grille tarifaire dédiée aux hôtels partenaires ?
+
+Bien cordialement,
+Karim Benali
+Benali Prestige Chauffeur · 06 48 12 34 56`,
+          details: 'Proposition complète envoyée par email à la conciergerie.',
+        },
+        {
+          id: 'h-2-reply',
+          date: isoDaysAgo(7),
+          type: 'action',
+          direction: 'entrant',
+          replyToId: 'h-2',
+          channel: 'email',
+          outcome: 'positif',
+          subject: 'Re : Partenariat transferts aéroport & gare — Hôtel Bellecour & Spa',
+          summary: 'Réponse reçue de Claire Moreau (grille tarifaire demandée)',
+          fullBody: `Bonjour M. Benali,
+
+Merci pour votre message. Nous sommes effectivement à la recherche d’un chauffeur partenaire fiable en renfort pour nos arrivées tardives à Saint-Exupéry et la période des séminaires.
+
+Pourriez-vous me transmettre vos tarifs forfaitaires nets (jour et nuit) entre l’hôtel, la gare Part-Dieu et l’aéroport Saint-Exupéry, ainsi que vos disponibilités pour un van 7 places ?
+
+Bien cordialement,
+Claire Moreau
+Chef Concierge — Hôtel Bellecour & Spa`,
+          autoActions: ['Statut : En relance', 'Rappel auto créé'],
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-1',
+          date: dateOffset(-1),
+          note: 'Relancer Mme Moreau par téléphone avant la haute saison séminaires',
+          channel: 'telephone',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-cabinet-valmont',
+      companyName: 'Groupe Valmont Ingénierie',
+      sector: 'entreprises',
+      city: 'Villeurbanne',
+      address: '82 Cours Émile-Zola, 69100 Villeurbanne',
+      contactName: 'Julien Lefèvre',
+      contactRole: 'Responsable Services Généraux',
+      phone: '04 78 90 15 44',
+      email: 'j.lefevre@valmont-ingenierie-exemple.fr',
+      website: 'https://valmont-ingenierie-exemple.fr',
+      preferredChannel: 'email',
+      status: 'client',
+      priority: 'haute',
+      estimatedMonthlyRevenue: 1450,
+      legalSource: 'Recommandation directe',
+      verifiedDate: dateOffset(-32),
+      gdprOptOut: false,
+      gdprNote: 'Client actif avec accord de facturation mensuelle signé.',
+      notes: '4 à 6 transferts dirigeants / clients par semaine. Facture récapitulative envoyée le 1er du mois à compta@valmont-ingenierie-exemple.fr.',
+      createdAt: isoDaysAgo(48),
+      updatedAt: isoDaysAgo(3),
+      history: [
+        {
+          id: 'h-3',
+          date: isoDaysAgo(42),
+          type: 'action',
+          channel: 'email',
+          outcome: 'positif',
+          summary: 'Présentation des services mise à disposition direction',
+        },
+        {
+          id: 'h-4',
+          date: isoDaysAgo(30),
+          type: 'action',
+          channel: 'telephone',
+          outcome: 'positif',
+          summary: 'Validation de la grille tarifaire mensuelle et du délai de paiement 30 jours',
+        },
+        {
+          id: 'h-5',
+          date: isoDaysAgo(27),
+          type: 'statut',
+          summary: 'Transformé en client professionnel actif',
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-2',
+          date: dateOffset(6),
+          note: 'Point de satisfaction trimestriel + vérifier planning salons de janvier',
+          channel: 'email',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-agence-lumiere-events',
+      companyName: 'Atelier Lumière Events',
+      sector: 'evenementiel',
+      city: 'Lyon 6e',
+      address: '29 Boulevard des Brotteaux, 69006 Lyon',
+      contactName: 'Sonia Marchand',
+      contactRole: 'Directrice de production',
+      phone: '06 14 78 52 90',
+      email: 'sonia@atelier-lumiere-events-exemple.fr',
+      website: 'https://atelier-lumiere-events-exemple.fr',
+      preferredChannel: 'whatsapp',
+      status: 'contacte',
+      priority: 'haute',
+      estimatedMonthlyRevenue: 1100,
+      legalSource: 'LinkedIn (profil professionnel public)',
+      verifiedDate: dateOffset(-6),
+      gdprOptOut: false,
+      gdprNote: 'Contact pro publié sur le site et LinkedIn pour demandes prestataires.',
+      notes: 'Organise des galas et conventions au Centre de Congrès. Besoin ponctuel de renfort van 7 places + berlines noires.',
+      createdAt: isoDaysAgo(10),
+      updatedAt: isoDaysAgo(4),
+      history: [
+        {
+          id: 'h-6',
+          date: isoDaysAgo(4),
+          type: 'action',
+          channel: 'linkedin',
+          outcome: 'en_attente',
+          summary: 'Message d’introduction sur la coordination de navettes événements',
+          details: 'A consulté le profil, pas encore de réponse.',
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-3',
+          date: dateOffset(0),
+          note: 'Envoyer un bref message WhatsApp avec exemple de forfait journée',
+          channel: 'whatsapp',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-conciergerie-maison-or',
+      companyName: 'Maison d’Or Conciergerie',
+      sector: 'conciergeries',
+      city: 'Lyon 1er',
+      address: '7 Place des Terreaux, 69001 Lyon',
+      contactName: 'Thomas Girard',
+      contactRole: 'Fondateur',
+      phone: '06 72 33 19 84',
+      email: 'direction@maisondor-conciergerie-exemple.fr',
+      website: 'https://maisondor-conciergerie-exemple.fr',
+      preferredChannel: 'telephone',
+      status: 'client',
+      priority: 'haute',
+      estimatedMonthlyRevenue: 780,
+      legalSource: 'Visite terrain / Carte de visite',
+      verifiedDate: dateOffset(-18),
+      gdprOptOut: false,
+      gdprNote: 'Accord commercial verbal confirmé par email.',
+      notes: 'Clientèle internationale exigeante. Apprécie le suivi SMS à l’approche du lieu de prise en charge.',
+      createdAt: isoDaysAgo(35),
+      updatedAt: isoDaysAgo(5),
+      history: [
+        {
+          id: 'h-7',
+          date: isoDaysAgo(28),
+          type: 'action',
+          channel: 'telephone',
+          outcome: 'positif',
+          summary: 'Premier échange très positif — 2 courses test réussies',
+        },
+        {
+          id: 'h-8',
+          date: isoDaysAgo(16),
+          type: 'statut',
+          summary: 'Converti en client partenaire',
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-4',
+          date: dateOffset(12),
+          note: 'Proposer les disponibilités pour le week-end des lumières',
+          channel: 'whatsapp',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-table-du-parc',
+      companyName: 'La Table du Parc',
+      sector: 'restaurants',
+      city: 'Tassin-la-Demi-Lune',
+      address: '11 Avenue de la République, 69160 Tassin',
+      contactName: 'Nicolas Faure',
+      contactRole: 'Maître d’hôtel',
+      phone: '04 78 34 62 11',
+      email: 'reservation@table-du-parc-exemple.fr',
+      website: 'https://table-du-parc-exemple.fr',
+      preferredChannel: 'visite',
+      status: 'a_contacter',
+      priority: 'moyenne',
+      estimatedMonthlyRevenue: 450,
+      legalSource: 'Annuaire professionnel public',
+      verifiedDate: dateOffset(-3),
+      gdprOptOut: false,
+      gdprNote: 'Coordonnées publiques du restaurant.',
+      notes: 'Restaurant gastronomique fréquenté par des chefs d’entreprise. Passer en fin d’après-midi avant le service de 18h.',
+      createdAt: isoDaysAgo(3),
+      updatedAt: isoDaysAgo(3),
+      history: [
+        {
+          id: 'h-9',
+          date: isoDaysAgo(3),
+          type: 'note',
+          summary: 'Repéré via recommandation d’un client dirigeant du secteur ouest',
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-5',
+          date: dateOffset(0),
+          note: 'Passer déposer 10 cartes de visite soignées entre 16h30 et 17h30',
+          channel: 'visite',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-horizon-voyages',
+      companyName: 'Horizon Voyages Affaires',
+      sector: 'agences_voyages',
+      city: 'Lyon 3e',
+      address: '198 Rue de la Part-Dieu, 69003 Lyon',
+      contactName: 'Amélie Laurent',
+      contactRole: 'Responsable billetterie & VIP',
+      phone: '04 72 60 45 90',
+      email: 'a.laurent@horizon-voyages-exemple.fr',
+      website: 'https://horizon-voyages-exemple.fr',
+      preferredChannel: 'email',
+      status: 'relance',
+      priority: 'moyenne',
+      estimatedMonthlyRevenue: 820,
+      legalSource: 'Site officiel de l’établissement',
+      verifiedDate: dateOffset(-11),
+      gdprOptOut: false,
+      gdprNote: 'Adresse professionnelle publique.',
+      notes: 'Agence proche de la gare Part-Dieu. Gère de nombreux voyages corporate vers Genève et Paris.',
+      createdAt: isoDaysAgo(16),
+      updatedAt: isoDaysAgo(6),
+      history: [
+        {
+          id: 'h-10',
+          date: isoDaysAgo(16),
+          type: 'action',
+          channel: 'email',
+          outcome: 'sans_reponse',
+          summary: 'Premier email de présentation (forfaits gare / aéroport)',
+        },
+        {
+          id: 'h-11',
+          date: isoDaysAgo(6),
+          type: 'action',
+          channel: 'telephone',
+          outcome: 'a_rappeler',
+          summary: 'Standard a confirmé que Mme Laurent gère les prestataires locaux',
+          details: 'Absente ce jour-là, rappeler en début de semaine.',
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-6',
+          date: dateOffset(-2),
+          note: 'Relance téléphonique + envoi plaquette PDF résumée',
+          channel: 'telephone',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-seminaires-confluences',
+      companyName: 'Cap Séminaires & Congrès',
+      sector: 'seminaires',
+      city: 'Lyon 7e',
+      address: '54 Quai Perrache, 69002 Lyon',
+      contactName: 'David Roche',
+      contactRole: 'Chef de projet séminaires',
+      phone: '06 29 51 87 02',
+      email: 'd.roche@cap-seminaires-exemple.fr',
+      website: 'https://cap-seminaires-exemple.fr',
+      preferredChannel: 'linkedin',
+      status: 'a_contacter',
+      priority: 'haute',
+      estimatedMonthlyRevenue: 1200,
+      legalSource: 'Chambre de commerce / Syndicat',
+      verifiedDate: dateOffset(-2),
+      gdprOptOut: false,
+      gdprNote: 'Inscrit sur l’annuaire B2B régional.',
+      notes: 'Gros volume potentiel sur les séminaires de février et mars dans le Beaujolais et à Confluence.',
+      createdAt: isoDaysAgo(2),
+      updatedAt: isoDaysAgo(2),
+      history: [],
+      followUps: [
+        {
+          id: 'f-7',
+          date: dateOffset(2),
+          note: 'Contacter sur LinkedIn puis proposer un créneau téléphonique de 10 min',
+          channel: 'linkedin',
+          done: false,
+        },
+      ],
+    },
+    {
+      id: 'p-clinique-saint-clair',
+      companyName: 'Centre Médical Saint-Clair',
+      sector: 'sante',
+      city: 'Caluire-et-Cuire',
+      address: '33 Grande Rue de Saint-Clair, 69300 Caluire',
+      contactName: 'Dr. Hélène Perrin',
+      contactRole: 'Associée / Coordinatrice congrès',
+      phone: '04 78 23 11 08',
+      email: 'secretariat@centre-saint-clair-exemple.fr',
+      website: 'https://centre-saint-clair-exemple.fr',
+      preferredChannel: 'email',
+      status: 'contacte',
+      priority: 'standard',
+      estimatedMonthlyRevenue: 380,
+      legalSource: 'Annuaire professionnel public',
+      verifiedDate: dateOffset(-8),
+      gdprOptOut: false,
+      gdprNote: 'Contact pro dédié aux déplacements congrès / praticiens (hors transport médical conventionné CPAM).',
+      notes: 'Praticiens se déplaçant régulièrement à des congrès nationaux et accueillant des intervenants extérieurs.',
+      createdAt: isoDaysAgo(12),
+      updatedAt: isoDaysAgo(7),
+      history: [
+        {
+          id: 'h-12',
+          date: isoDaysAgo(7),
+          type: 'action',
+          channel: 'email',
+          outcome: 'en_attente',
+          summary: 'Présentation service transferts intervenants et congrès médicaux',
+          details: 'Précisé clairement qu’il s’agit d’un transport VTC privé confort non conventionné.',
+        },
+      ],
+      followUps: [
+        {
+          id: 'f-8',
+          date: dateOffset(4),
+          note: 'Envoyer un court message de rappel avant la période des congrès',
+          channel: 'email',
+          done: false,
+        },
+      ],
+    },
+  ];
+}
